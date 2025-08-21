@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dessert Cart</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: sans-serif;
+      background: #fff7f0;
+      display: flex;
+      justify-content: center;
+      padding: 40px;
+    }
+
+    .container {
+      display: flex;
+      max-width: 1200px;
+      width: 100%;
+      gap: 40px;
+    }
+
+    .container1 {
+      width: 70%;
+    }
+
+    .headings h2 {
+      font-size: 32px;
+      margin-bottom: 20px;
+    }
+
+    .grid-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+    }
+
+    .order {
+      padding: 10px;
+    }
+
+    .order button {
+      background: #f59e0b;
+      border: none;
+      padding: 8px 12px;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .description {
+      padding: 10px;
+    }
+
+    .description p {
+      color: gray;
+      font-size: 14px;
+    }
+
+    .description h5 {
+      font-size: 16px;
+      margin: 4px 0;
+    }
+
+    .description h4 {
+      color: #e95420;
+      font-weight: bold;
+    }
+
+    .container2 {
+      width: 30%;
+      background-color: #fff;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .confirm h2 {
+      font-size: 20px;
+    }
+
+    .cart-items {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .cart-item p {
+      margin: 0;
+      font-size: 16px;
+    }
+
+    .cart-footer {
+      border-top: 1px solid #ddd;
+      padding-top: 15px;
+    }
+
+    .cart-footer .total {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 18px;
+    }
+
+    .delivery-note {
+      font-size: 14px;
+      margin: 10px 0;
+      color: green;
+    }
+
+    .confirm-btn {
+      width: 100%;
+      padding: 12px;
+      background-color: #e95420;
+      color: #fff;
+      border: none;
+      font-weight: bold;
+      font-size: 16px;
+      cursor: pointer;
+      border-radius: 6px;
+    }
+
+    .confirm-btn:hover {
+      background-color: #cf471d;
+    }
+
+    /* MODAL */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.4);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+    }
+
+    .modal-box {
+      background: #fff;
+      padding: 30px 25px;
+      border-radius: 12px;
+      width: 400px;
+      max-width: 90%;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+    }
+
+    .modal-header {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .checkmark {
+      display: inline-block;
+      font-size: 30px;
+      color: green;
+      margin-bottom: 10px;
+    }
+
+    .modal-content {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .modal-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #eee;
+    }
+
+    .item-img-text {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .item-img-text img {
+      width: 40px;
+      height: 40px;
+      object-fit: cover;
+      border-radius: 6px;
+    }
+
+    .item-info p {
+      margin: 0;
+      font-size: 14px;
+      color: #333;
+    }
+
+    .modal-footer {
+      border-top: 1px solid #ddd;
+      padding-top: 15px;
+    }
+
+    .modal-total {
+      display: flex;
+      justify-content: space-between;
+      font-weight: bold;
+      font-size: 16px;
+      margin-bottom: 15px;
+    }
+
+    .new-order-btn {
+      background-color: #e95420;
+      border: none;
+      color: #fff;
+      padding: 12px;
+      width: 100%;
+      font-size: 16px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .new-order-btn:hover {
+      background-color: #cf471d;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="container1">
+      <div class="headings"><h2>Desserts</h2></div>
+      <div class="grid-container">
+        <div class="card">
+          <img src="./image-waffle-desktop.jpg" alt="">
+          <span class="order"><button><img src="./icon-add-to-cart.svg">Add to Cart</button></span>
+          <span class="description"><p>Waffle</p><h5>Waffle with Berries</h5><h4>$6.50</h4></span>
+        </div>
+        <div class="card">
+          <img src="./image-creme-brulee-desktop.jpg" alt="">
+          <span class="order"><button><img src="./icon-add-to-cart.svg">Add to Cart</button></span>
+          <span class="description"><p>Crème Brûlée</p><h5>Vanilla Bean Crème Brûlée</h5><h4>$7.00</h4></span>
+        </div>
+        <div class="card">
+          <img src="./image-macaron-desktop.jpg" alt="">
+          <span class="order"><button><img src="./icon-add-to-cart.svg">Add to Cart</button></span>
+          <span class="description"><p>Macaron</p><h5>Macaron Mix of Five</h5><h4>$8.00</h4></span>
+        </div>
+        <!-- Add more cards as needed -->
+      </div>
+    </div>
+
+    <div class="container2">
+      <div class="confirm"><h2>Your Cart(0)</h2></div>
+      <div class="cart-items"></div>
+      <div class="cart-footer">
+        <div class="total">
+          <p>Order Total</p>
+          <h3>$0.00</h3>
+        </div>
+        <p class="delivery-note">🚚 This is a carbon-neutral delivery</p>
+        <button class="confirm-btn">Confirm Order</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal-overlay" id="orderModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <span class="checkmark">✔</span>
+        <h2>Order Confirmed</h2>
+        <p>We hope you enjoy your food!</p>
+      </div>
+      <div class="modal-content" id="modalItems"></div>
+      <div class="modal-footer">
+        <div class="modal-total">
+          <p>Order Total</p>
+          <h3 id="modalTotal">$0.00</h3>
+        </div>
+        <button onclick="startNewOrder()" class="new-order-btn">Start New Order</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const cart = {};
+    const cartTitle = document.querySelector(".confirm h2");
+    const cartItemsContainer = document.querySelector(".cart-items");
+    const totalDisplay = document.querySelector(".cart-footer h3");
+
+    const buttons = document.querySelectorAll(".order button");
+
+    buttons.forEach((button) => {
+      button.addEventListener("click", () => {
+        const card = button.closest(".card");
+        const name = card.querySelector("h5").innerText;
+        const priceText = card.querySelector("h4").innerText;
+        const price = parseFloat(priceText.replace("$", ""));
+        const imgSrc = card.querySelector("img").src;
+
+        if (cart[name]) {
+          cart[name].quantity += 1;
+        } else {
+          cart[name] = { price, quantity: 1, img: imgSrc };
+        }
+
+        updateCart();
+      });
+    });
+
+    function updateCart() {
+      cartItemsContainer.innerHTML = "";
+      let total = 0;
+      let itemCount = 0;
+
+      Object.keys(cart).forEach((name) => {
+        const item = cart[name];
+        const itemTotal = item.price * item.quantity;
+        total += itemTotal;
+        itemCount += item.quantity;
+
+        const div = document.createElement("div");
+        div.className = "cart-item";
+        div.innerHTML = `<p><strong>${name}</strong> - ${item.quantity} × $${item.price.toFixed(2)} = $${itemTotal.toFixed(2)}</p>`;
+        cartItemsContainer.appendChild(div);
+      });
+
+      totalDisplay.innerText = `$${total.toFixed(2)}`;
+      cartTitle.innerText = `Your Cart(${itemCount})`;
+    }
+
+    const confirmBtn = document.querySelector(".confirm-btn");
+    const modal = document.getElementById("orderModal");
+    const modalItemsContainer = document.getElementById("modalItems");
+    const modalTotal = document.getElementById("modalTotal");
+
+    confirmBtn.addEventListener("click", () => {
+      modalItemsContainer.innerHTML = "";
+      let grandTotal = 0;
+
+      Object.keys(cart).forEach((name) => {
+        const item = cart[name];
+        const itemTotal = item.price * item.quantity;
+        grandTotal += itemTotal;
+
+        const div = document.createElement("div");
+        div.classList.add("modal-item");
+
+        div.innerHTML = `
+          <div class="item-img-text">
+            <img src="${item.img}" alt="${name}">
+            <div class="item-info">
+              <p><strong>${name}</strong></p>
+              <p>${item.quantity} × $${item.price.toFixed(2)}</p>
+            </div>
+          </div>
+          <p><strong>$${itemTotal.toFixed(2)}</strong></p>
+        `;
+
+        modalItemsContainer.appendChild(div);
+      });
+
+      modalTotal.innerText = `$${grandTotal.toFixed(2)}`;
+      modal.style.display = "flex";
+    });
+
+    function startNewOrder() {
+      for (let item in cart) delete cart[item];
+      updateCart();
+      modal.style.display = "none";
+    }
+  </script>
+</body>
+</html>
